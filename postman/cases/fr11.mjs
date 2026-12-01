@@ -50,4 +50,9 @@ export const fr11 = [
   detail(36, "Owned detail has JSON response media type", 71006, "Content-Type contract", { role: "b", assertion: "jsonMedia" }),
   detail(37, "Detail response keeps status as a string and amount as a number", 71003, "Detail schema", { assertion: "orderSchema" }),
   list(38, "List stores order IDs as integers", "a", "List ID type", { assertion: "integerOrderIds" }),
+  list(39, "B list includes the independently seeded order date", "b", "List date projection", { assertion: "orderValues", field: "created_at", values: ["2026-11-20 10:00:00"] }),
+  detail(40, "Cancellation is visible in detail for the owner", 71007, "Confirmed to canceled", { precondition: "cancel-order", expectedOrder: { id: 71007, status: "canceled" } }),
+  list(41, "Cancellation is visible in the owner's list", "a", "List reflects cancellation", { assertion: "orderInList", expectedOrder: { id: 71007, status: "canceled" }, precondition: "late-flow" }),
+  detail(42, "Newly placed order can be read by its owner", "{{newOrderId}}", "New order detail", { role: "a", precondition: "create-order", expectedOrder: { status: "pending", total_amount: 112000 } }),
+  list(43, "Newly placed order appears in owner's history", "a", "New order in list", { assertion: "newOrderInList", precondition: "late-flow", expectedOrder: { status: "pending", total_amount: 112000 } }),
 ];
