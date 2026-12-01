@@ -1,0 +1,61 @@
+[
+  {
+    "tool": "OpenAI Codex",
+    "time": "2026-12-01T15:24:24.990+07:00",
+    "prompt": "đọc [2026.HW06.API Testing_En.pdf](<2026.HW06.API Testing_En.pdf>) và lên kế hoạch thực hiện dùng plan của superpowers, team tôi phân cho tôi&#x20;\n\\| 3 | | | **\\*\\*FR-03 Quên/đặt lại mật khẩu\\*\\***\\<br>\\`POST /api/forgot-password\\` + \\`POST /api/reset-password\\` | **\\*\\*FR-11 Xem đơn hàng\\*\\***\\<br>\\`GET /api/orders/:id\\` + \\`GET /api/orders/my-orders\\` | **\\*\\*FR-16 Import CSV\\*\\***\\<br>\\`POST /api/admin/import-products\\` |",
+    "output": "AI lập kế hoạch Superpowers, xác minh phạm vi đề và đặc tả.",
+    "outputReferences": [
+      "history/2026-12-01-hw06-eshop-api-testing.md"
+    ]
+  },
+  {
+    "tool": "OpenAI Codex",
+    "time": "2026-12-01T15:32:15.898+07:00",
+    "prompt": "thực hiện theo kế hoạch để hoàn thành homework đầy đủ 100 điểm, có vấn đề gì thì hỏi tui",
+    "output": "AI dựng suite, sinh ca và chạy Newman trên bản EShop gốc.",
+    "outputReferences": [
+      "../postman/cases/",
+      "case-review.md",
+      "hw06.md",
+      "bugs.md"
+    ]
+  },
+  {
+    "tool": "OpenAI Codex",
+    "time": "2026-12-01T15:35:03.071+07:00",
+    "prompt": "Tạo repo công khai NgBaoAnn/eshop-hw06-api-testing",
+    "output": "AI tạo repo công khai, đẩy collection, workflow và minh chứng.",
+    "outputReferences": [
+      "https://github.com/NgBaoAnn/eshop-hw06-api-testing"
+    ]
+  },
+  {
+    "tool": "OpenAI Codex",
+    "time": "2026-12-01T15:36:03.382+07:00",
+    "prompt": "bạn hãy tự thiết kế và vẽ giùm tôi",
+    "output": "AI ghi rõ yêu cầu sơ đồ tự vẽ và cung cấp đề xuất có ghi nguồn AI.",
+    "outputReferences": [
+      "../generator/design.md"
+    ]
+  },
+  {
+    "tool": "OpenAI Codex",
+    "time": "2026-12-01T15:47:07.786+07:00",
+    "prompt": "Tạo bản đã sửa riêng cho CI",
+    "output": "AI tạo patch CI và kiểm tra ba lượt Actions.",
+    "outputReferences": [
+      "../patches/ci-baseline.patch",
+      "ci-cd.md"
+    ]
+  },
+  {
+    "tool": "OpenAI Codex",
+    "time": "2026-12-01T15:49:23.753+07:00",
+    "prompt": "bạn bổ sung thêm đi",
+    "output": "AI sinh thêm năm ca cho mỗi FR và giữ nguồn là AI.",
+    "outputReferences": [
+      "../postman/cases/",
+      "case-review.md"
+    ]
+  }
+]
