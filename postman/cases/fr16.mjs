@@ -55,4 +55,9 @@ export const fr16 = [
   test(36, "Products is a number", { products: 16 }, "reject", "Batch incorrect type"),
   test(37, "Products is false", { products: false }, "reject", "Batch incorrect type"),
   single(38, "Whitespace-only name", { name: " " }, "robust", "Name trim gap", { exploratory: true }),
+  mixed(39, "Reject entire batch when the first row has an empty name", [product(39, { name: "" }), product(39, {}, "-B")], "Invalid row first"),
+  single(40, "Boolean price", { price: true }, "rowReject", "Price incorrect type"),
+  single(41, "Commas in product names after CSV parsing", { name: "HW06-Set tặng, màu đỏ" }, "import", "Name comma"),
+  test(42, "Ten valid product rows persist with a correct success count", { products: Array.from({ length: 10 }, (_, i) => product(42, {}, `-${i + 1}`)) }, "import", "Larger valid batch"),
+  single(43, "Optional description omitted from a valid row", { description: undefined }, "import", "Description absent"),
 ];
