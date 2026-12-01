@@ -1,0 +1,58 @@
+const source = "API §6.3; SRS FR-16 and SEC-02/03; FR-15 where applicable";
+function product(number, fields = {}, suffix = "") {
+  return { name: `HW06-FR16-${number}${suffix}`, price: 10000, description: "Sample description", imageUrl: "", category_id: 1, ...fields };
+}
+function test(number, name, body, assertion, partition, options = {}) {
+  return {
+    id: `TC-FR16-${String(number).padStart(3, "0")}`, fr: "FR-16", name,
+    method: "POST", path: "/api/admin/import-products", role: "admin",
+    body, assertion, partition, source, ...options,
+  };
+}
+function single(number, name, fields, assertion, partition, options = {}) {
+  return test(number, name, { products: [product(number, fields)] }, assertion, partition, options);
+}
+function mixed(number, name, rows, partition) {
+  return test(number, name, { products: rows }, "rollback", partition);
+}
+
+export const fr16 = [
+  single(1, "Import a single valid product", {}, "import", "Batch on-min"),
+  test(2, "Import two valid products", { products: [product(2, {}, "-A"), product(2, {}, "-B")] }, "import", "Batch interior"),
+  test(3, "Products field absent", {}, "reject", "Batch absent"),
+  test(4, "Products array is empty", { products: [] }, "reject", "Batch off-min"),
+  test(5, "Products is an object", { products: product(5) }, "reject", "Batch incorrect type"),
+  test(6, "Products is a string", { products: "products" }, "reject", "Batch incorrect type"),
+  test(7, "Products is null", { products: null }, "reject", "Batch incorrect type"),
+  test(8, "Whole body is an array", [product(8)], "reject", "Body incorrect type"),
+  single(9, "Empty name", { name: "" }, "rowReject", "Name off-min"),
+  single(10, "Missing name", { name: undefined }, "rowReject", "Name absent"),
+  single(11, "Null name", { name: null }, "rowReject", "Name incorrect type"),
+  single(12, "One-character product name", { name: "Z" }, "import", "Name on-min"),
+  single(13, "Unicode product name", { name: "HW06-Điện thoại mẫu" }, "import", "Name Unicode"),
+  single(14, "Zero price", { price: 0 }, "rowReject", "Price off-min"),
+  single(15, "One VND price", { price: 1 }, "import", "Price on-min"),
+  single(16, "Negative price", { price: -1 }, "rowReject", "Price below min"),
+  single(17, "Missing price", { price: undefined }, "rowReject", "Price absent"),
+  single(18, "Null price", { price: null }, "rowReject", "Price incorrect type"),
+  single(19, "Nonnumeric price", { price: "free" }, "rowReject", "Price incorrect type"),
+  single(20, "Numeric string price", { price: "10000" }, "robust", "Price coercion gap", { exploratory: true }),
+  single(21, "0.5 fractional price", { price: 0.5 }, "robust", "Price fractional gap", { exploratory: true }),
+  single(22, "Description with comma after CSV parsing", { description: "Đỏ, xanh" }, "import", "Description comma"),
+  single(23, "Description with literal quotes after CSV parsing", { description: 'Ghi chú "mẫu"' }, "import", "Description quotes"),
+  single(24, "Description with two lines after CSV parsing", { description: "Dòng 1\nDòng 2" }, "import", "Description newline"),
+  single(25, "Unicode description", { description: "Mô tả tiếng Việt có dấu" }, "import", "Description Unicode"),
+  single(26, "Empty description", { description: "" }, "import", "Description empty"),
+  single(27, "Image URL provided", { imageUrl: "https://example.invalid/test-image.png" }, "import", "Image URI"),
+  single(28, "Image URL explicitly empty", { imageUrl: "" }, "import", "Image empty"),
+  single(29, "Existing category other than default", { category_id: 2 }, "import", "Category exists"),
+  single(30, "Missing category", { category_id: undefined }, "robust", "Category presence gap", { exploratory: true }),
+  single(31, "Unknown category ID", { category_id: 79999 }, "robust", "Category existence gap", { exploratory: true }),
+  single(32, "Request without bearer credentials", {}, "authReject", "JWT absent", { role: undefined }),
+  mixed(33, "Reject entire batch when the middle row has an empty name", [product(33, {}, "-A"), product(33, { name: "" }), product(33, {}, "-C")], "Invalid row in middle"),
+  mixed(34, "Reject entire batch when the last price is zero", [product(34, {}, "-A"), product(34, { price: 0 }, "-B")], "Invalid price in final row"),
+  test(35, "Report all lines successful for three valid products", { products: [product(35, {}, "-A"), product(35, {}, "-B"), product(35, {}, "-C")] }, "import", "Batch three rows"),
+  test(36, "Products is a number", { products: 16 }, "reject", "Batch incorrect type"),
+  test(37, "Products is false", { products: false }, "reject", "Batch incorrect type"),
+  single(38, "Whitespace-only name", { name: " " }, "robust", "Name trim gap", { exploratory: true }),
+];
