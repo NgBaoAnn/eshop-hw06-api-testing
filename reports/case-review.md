@@ -47,6 +47,11 @@ Nguồn: đặc tả EShop API và SRS tại bản 85af3ba875c88283615e22cb108f1
 | TC-FR03-036 | Empty top-level reset object (Required body fields absent) | 4xx và JSON; status chính xác chưa có trong spec | INCOMPLETE | Ca mô tả body rỗng. Builder gửi {} và xác minh lỗi 4xx JSON. | PASS |  |
 | TC-FR03-037 | Reset token passed as an array (OTP incorrect type) | 4xx và JSON; status chính xác chưa có trong spec | VALID | Ca có expected theo API §1.3–1.4; SRS FR-01/FR-03; các giá trị fixture được kiểm tra riêng. | PASS |  |
 | TC-FR03-038 | Boolean passed instead of email string (Email incorrect type) | 4xx và JSON; status chính xác chưa có trong spec | VALID | Ca có expected theo API §1.3–1.4; SRS FR-01/FR-03; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR03-039 | Email request given an empty domain label (Email invalid domain) | 4xx và JSON; status chính xác chưa có trong spec | VALID | Ca có expected theo API §1.3–1.4; SRS FR-01/FR-03; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR03-040 | Email address passed as an object (Email object) | 4xx và JSON; status chính xác chưa có trong spec | VALID | Ca có expected theo API §1.3–1.4; SRS FR-01/FR-03; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR03-041 | New password sent as an array (Password array) | 4xx và JSON; status chính xác chưa có trong spec | VALID | Ca có expected theo API §1.3–1.4; SRS FR-01/FR-03; các giá trị fixture được kiểm tra riêng. | FAIL |  |
+| TC-FR03-042 | Accept question mark as a documented special character (Password allowed symbol) | 2xx, JSON có message; trạng thái thành công chính xác chưa có trong spec | VALID | Ca có expected theo API §1.3–1.4; SRS FR-01/FR-03; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR03-043 | Accept at sign as a documented special character (Password allowed symbol) | 2xx, JSON có message; trạng thái thành công chính xác chưa có trong spec | VALID | Ca có expected theo API §1.3–1.4; SRS FR-01/FR-03; các giá trị fixture được kiểm tra riêng. | PASS |  |
 
 ## FR-11
 
@@ -90,6 +95,11 @@ Nguồn: đặc tả EShop API và SRS tại bản 85af3ba875c88283615e22cb108f1
 | TC-FR11-036 | Owned detail has JSON response media type (Content-Type contract) | 2xx và Content-Type JSON | VALID | Ca có expected theo API §4.4–4.5; SRS FR-10/FR-11, SEC-02; các giá trị fixture được kiểm tra riêng. | PASS |  |
 | TC-FR11-037 | Detail response keeps status as a string and amount as a number (Detail schema) | 2xx và thuộc tính theo fixture | VALID | Ca có expected theo API §4.4–4.5; SRS FR-10/FR-11, SEC-02; các giá trị fixture được kiểm tra riêng. | PASS |  |
 | TC-FR11-038 | List stores order IDs as integers (List ID type) | 2xx và thuộc tính theo fixture | VALID | Ca có expected theo API §4.4–4.5; SRS FR-10/FR-11, SEC-02; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR11-039 | B list includes the independently seeded order date (List date projection) | 2xx và thuộc tính theo fixture | VALID | Ca có expected theo API §4.4–4.5; SRS FR-10/FR-11, SEC-02; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR11-040 | Cancellation is visible in detail for the owner (Confirmed to canceled) | 2xx và dữ liệu đơn khớp fixture | VALID | Ca có expected theo API §4.4–4.5; SRS FR-10/FR-11, SEC-02; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR11-041 | Cancellation is visible in the owner's list (List reflects cancellation) | 2xx và thuộc tính theo fixture | VALID | Ca có expected theo API §4.4–4.5; SRS FR-10/FR-11, SEC-02; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR11-042 | Newly placed order can be read by its owner (New order detail) | 2xx và dữ liệu đơn khớp fixture | VALID | Ca có expected theo API §4.4–4.5; SRS FR-10/FR-11, SEC-02; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR11-043 | Newly placed order appears in owner's history (New order in list) | 2xx và thuộc tính theo fixture | VALID | Ca có expected theo API §4.4–4.5; SRS FR-10/FR-11, SEC-02; các giá trị fixture được kiểm tra riêng. | PASS |  |
 
 ## FR-16
 
@@ -133,3 +143,8 @@ Nguồn: đặc tả EShop API và SRS tại bản 85af3ba875c88283615e22cb108f1
 | TC-FR16-036 | Products is a number (Batch incorrect type) | 4xx và JSON; status chính xác chưa có trong spec | VALID | Ca có expected theo API §6.3; SRS FR-16 and SEC-02/03; FR-15 where applicable; các giá trị fixture được kiểm tra riêng. | PASS |  |
 | TC-FR16-037 | Products is false (Batch incorrect type) | 4xx và JSON; status chính xác chưa có trong spec | VALID | Ca có expected theo API §6.3; SRS FR-16 and SEC-02/03; FR-15 where applicable; các giá trị fixture được kiểm tra riêng. | PASS |  |
 | TC-FR16-038 | Whitespace-only name (Name trim gap) | 2xx/4xx JSON; dựa trên hành vi độ bền, cần xác nhận contract | INCOMPLETE | Spec không quy định trim với tên chỉ có khoảng trắng. | PASS |  |
+| TC-FR16-039 | Reject entire batch when the first row has an empty name (Invalid row first) | 4xx hoặc báo cáo có lỗi và không có dòng lưu, dữ liệu giữ nguyên | VALID | Ca có expected theo API §6.3; SRS FR-16 and SEC-02/03; FR-15 where applicable; các giá trị fixture được kiểm tra riêng. | FAIL |  |
+| TC-FR16-040 | Boolean price (Price incorrect type) | 4xx hoặc báo cáo có đúng một dòng lỗi, không lưu sản phẩm | VALID | Ca có expected theo API §6.3; SRS FR-16 and SEC-02/03; FR-15 where applicable; các giá trị fixture được kiểm tra riêng. | FAIL |  |
+| TC-FR16-041 | Commas in product names after CSV parsing (Name comma) | 2xx, số nhập = cỡ lô, không có lỗi, đọc lại hàng đã lưu | VALID | Ca có expected theo API §6.3; SRS FR-16 and SEC-02/03; FR-15 where applicable; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR16-042 | Ten valid product rows persist with a correct success count (Larger valid batch) | 2xx, số nhập = cỡ lô, không có lỗi, đọc lại hàng đã lưu | VALID | Ca có expected theo API §6.3; SRS FR-16 and SEC-02/03; FR-15 where applicable; các giá trị fixture được kiểm tra riêng. | PASS |  |
+| TC-FR16-043 | Optional description omitted from a valid row (Description absent) | 2xx, số nhập = cỡ lô, không có lỗi, đọc lại hàng đã lưu | VALID | Ca có expected theo API §6.3; SRS FR-16 and SEC-02/03; FR-15 where applicable; các giá trị fixture được kiểm tra riêng. | PASS |  |
