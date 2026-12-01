@@ -1,6 +1,3 @@
-import { readFileSync, writeFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
-
 const preRequest = [
   "const studentId = pm.variables.get('studentId');",
   "if (!/^\\d+$/.test(String(studentId || ''))) { pm.execution.skipRequest(); throw new Error('Set studentId before running the collection'); }",
@@ -13,13 +10,15 @@ function script(event, source) {
 }
 
 export function requestItem({ name, path, method = "GET", role, body, pre, tests }) {
+  const [pathname, search] = path.split("?");
   const request = {
     method,
     auth: role ? { type: "bearer", bearer: [{ key: "token", value: `{{token_${role}}}`, type: "string" }] } : { type: "noauth" },
     header: [],
-    url: { raw: `{{baseUrl}}${path}`, host: ["{{baseUrl}}"], path: path.slice(1).split("/") },
+    url: { raw: `{{baseUrl}}${path}`, host: ["{{baseUrl}}"], path: pathname.slice(1).split("/"),
+      ...(search ? { query: [...new URLSearchParams(search)].map(([key, value]) => ({ key, value })) } : {}) },
   };
-  if (Buffer.isBuffer(body) || typeof body === "string" || body !== undefined) {
+  if (body !== undefined) {
     request.header.push({ key: "Content-Type", value: "application/json" });
     request.body = { mode: "raw", raw: typeof body === "string" ? body : JSON.stringify(body, null, 2), options: { raw: { language: "json" } } };
   }
@@ -49,15 +48,3 @@ export function buildCollection(folders) {
   };
 }
 
-const output = new URL("../postman/HW06-EShop.postman_collection.json", import.meta.url);
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const moduleUrl = new URL("./suite.mjs", import.meta.url);
-  let folders = [];
-  try {
-    readFileSync(moduleUrl);
-    ({ folders } = await import(moduleUrl));
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-  }
-  writeFileSync(output, JSON.stringify(buildCollection(folders), null, 2) + "\n");
-}
