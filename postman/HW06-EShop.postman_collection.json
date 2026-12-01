@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "HW06 EShop API Testing",
+    "description": "SUT 85af3ba875c88283615e22cb108f13e2fccaf0e9. Set the studentId variable before running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "studentId",
+      "value": ""
+    },
+    {
+      "key": "showStudentId",
+      "value": "false"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = pm.variables.get('studentId');",
+          "if (!/^\\d+$/.test(String(studentId || ''))) { pm.execution.skipRequest(); throw new Error('Set studentId before running the collection'); }",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: String(studentId) });",
+          "if (pm.variables.get('showStudentId') === 'true') console.info('X-Student-Id:', studentId);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Smoke",
+      "item": [
+        {
+          "name": "SMOKE Read category fixture",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('SMOKE category list is available', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

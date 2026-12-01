@@ -1,0 +1,15 @@
+{
+  "name": "eshop-hw06-api-testing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:collection": "node scripts/build-collection.mjs",
+    "test": "node --test",
+    "test:api": "node scripts/run-hw06.mjs"
+  },
+  "devDependencies": {
+    "newman": "6.2.3",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}
