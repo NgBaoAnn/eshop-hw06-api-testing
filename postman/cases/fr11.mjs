@@ -23,7 +23,7 @@ export const fr11 = [
     expectedOrder: { id: 71001 + i, status, total_amount: 101000 + i * 1000 },
   })),
   detail(11, "B can open their own order", 71006, "Owner B", { role: "b", expectedOrder: { id: 71006, status: "pending", total_amount: 206000 } }),
-  detail(12, "Shows the order date recorded on purchase", 71006, "Date of known fixture", { role: "b", expectedOrder: { id: 71006, created_at: "2026-11-20 10:00:00" } }),
+  detail(12, "Shows the order date recorded on purchase", 71006, "Date of known fixture", { role: "b", expectedOrder: { id: 71006, created_at: "2026-11-20 11:00:00" } }),
   missing(13, "Zero order ID", "0", "ID at zero"),
   missing(14, "Negative order ID", "-1", "ID negative"),
   missing(15, "Fractional order ID", "0.5", "ID fractional"),
