@@ -52,4 +52,9 @@ export const fr03 = [
   reset(36, "Empty top-level reset object", {}, "reject", "Required body fields absent", "empty-body", "Structural case for missing whole payload."),
   reset(37, "Reset token passed as an array", { resetToken: ["123456"] }, "reject", "OTP incorrect type"),
   forgot(38, "Boolean passed instead of email string", { email: true }, "reject", "Email incorrect type"),
+  forgot(39, "Email request given an empty domain label", { email: "test@.test" }, "reject", "Email invalid domain"),
+  forgot(40, "Email address passed as an object", { email: { value: email(40) } }, "reject", "Email object"),
+  reset(41, "New password sent as an array", { newPassword: ["Fresh1!a"] }, "reject", "Password array"),
+  reset(42, "Accept question mark as a documented special character", { newPassword: "Fresh1?a" }, "successMessage", "Password allowed symbol"),
+  reset(43, "Accept at sign as a documented special character", { newPassword: "Fresh1@a" }, "successMessage", "Password allowed symbol"),
 ];
