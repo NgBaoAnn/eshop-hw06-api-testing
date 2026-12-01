@@ -15,7 +15,7 @@ const reset = (number, name, overrides, assertion, partition, precondition = "ot
 
 export const fr03 = [
   forgot(1, "Registered email returns OTP and message", { email: email(1) }, "otp", "Email registered"),
-  forgot(2, "Registered address without credentials", { email: email(2) }, "otp", "Public forgot flow"),
+  forgot(2, "Registered address with a plus tag", { email: "reset02+demo@hw06.test" }, "otp", "Email registered with plus tag"),
   forgot(3, "Email omitted", {}, "reject", "Email absent"),
   forgot(4, "Empty email", { email: "" }, "reject", "Email empty"),
   forgot(5, "Email without separator", { email: "reset05.hw06.test" }, "reject", "Email malformed"),

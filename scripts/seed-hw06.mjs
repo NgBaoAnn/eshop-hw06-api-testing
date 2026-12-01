@@ -15,7 +15,7 @@ const status = ["pending", "confirmed", "shipping", "delivered", "canceled"];
 try {
   db.exec("BEGIN IMMEDIATE");
   db.prepare("DELETE FROM orders WHERE id BETWEEN ? AND ?").run(71001, 71007);
-  db.prepare("DELETE FROM products WHERE name LIKE ?").run("HW06-%");
+  db.prepare("DELETE FROM products WHERE name LIKE ? OR name IN (?, ?)").run("HW06-%", "Z", " ");
   db.prepare("DELETE FROM users WHERE email LIKE ?").run("%@hw06.test");
   const insertUser = db.prepare("INSERT INTO users (email, name, password, role) VALUES (?, ?, ?, ?)");
   const users = Object.fromEntries(principal.slice(1).map(email => [
@@ -24,6 +24,7 @@ try {
   for (let n = 1; n <= 60; n++) {
     insertUser.run(`reset${String(n).padStart(2, "0")}@hw06.test`, "HW06 Reset Fixture", "Fixture123!", "user");
   }
+  insertUser.run("reset02+demo@hw06.test", "HW06 Reset Alias Fixture", "Fixture123!", "user");
   const insertOrder = db.prepare("INSERT INTO orders (id, user_id, total_amount, status, shipping_address, created_at) VALUES (?, ?, ?, ?, ?, ?)");
   status.forEach((name, index) => {
     insertOrder.run(71001 + index, users.a, 101000 + index * 1000, name, "1 HW06 Test Street", `2026-11-1${index} 10:00:00`);
