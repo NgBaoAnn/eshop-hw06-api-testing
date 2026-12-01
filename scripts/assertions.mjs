@@ -36,6 +36,9 @@ pm.expect(data).to.be.an("array").and.not.empty;
 data.forEach(row => pm.expect(Number.isInteger(row.id)).to.eql(true));`,
     order: `${statusRange(200, 299)} ${json}
 pm.expect(data).to.be.an("object").and.include(${values(expectedOrder)});`,
+    newOrderInList: `${statusRange(200, 299)} ${json}
+const id = Number(pm.collectionVariables.get("newOrderId"));
+pm.expect(data.find(row => row.id === id)).to.include(${values(expectedOrder)});`,
     orderInList: `${statusRange(200, 299)} ${json}
 const expected = ${values(expectedOrder)};
 pm.expect(data.find(row => row.id === expected.id)).to.include(expected);`,

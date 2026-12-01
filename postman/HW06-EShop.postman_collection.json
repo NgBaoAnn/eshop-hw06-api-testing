@@ -3316,6 +3316,447 @@
                   }
                 }
               ]
+            },
+            {
+              "name": "TC-FR03-039 Email request given an empty domain label",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/forgot-password",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "forgot-password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"test@.test\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-039 Email request given an empty domain label\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499); const data = pm.response.json(); pm.expect(data).to.be.an(\"object\");",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR03-040 Email address passed as an object",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/forgot-password",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "forgot-password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": {\n    \"value\": \"reset40@hw06.test\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-040 Email address passed as an object\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499); const data = pm.response.json(); pm.expect(data).to.be.an(\"object\");",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SETUP OTP for TC-FR03-041",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/forgot-password",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "forgot-password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset41@hw06.test\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.unset(\"otp\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"SETUP issue OTP for TC-FR03-041\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const token = pm.response.json().resetToken;",
+                      "  pm.expect(typeof token === \"string\" && token.length > 0, \"fixture OTP is available\").to.eql(true);",
+                      "  pm.collectionVariables.set(\"otp\", token);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR03-041 New password sent as an array",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reset-password",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reset-password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset41@hw06.test\",\n  \"resetToken\": \"{{otp}}\",\n  \"newPassword\": [\n    \"Fresh1!a\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"otp\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-041 New password sent as an array\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499); const data = pm.response.json(); pm.expect(data).to.be.an(\"object\");",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SETUP OTP for TC-FR03-042",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/forgot-password",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "forgot-password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset42@hw06.test\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.unset(\"otp\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"SETUP issue OTP for TC-FR03-042\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const token = pm.response.json().resetToken;",
+                      "  pm.expect(typeof token === \"string\" && token.length > 0, \"fixture OTP is available\").to.eql(true);",
+                      "  pm.collectionVariables.set(\"otp\", token);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR03-042 Accept question mark as a documented special character",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reset-password",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reset-password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset42@hw06.test\",\n  \"resetToken\": \"{{otp}}\",\n  \"newPassword\": \"Fresh1?a\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"otp\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-042 Accept question mark as a documented special character\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
+                      "pm.expect(data.message).to.be.a(\"string\").and.not.empty;",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SETUP OTP for TC-FR03-043",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/forgot-password",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "forgot-password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset43@hw06.test\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.unset(\"otp\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"SETUP issue OTP for TC-FR03-043\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const token = pm.response.json().resetToken;",
+                      "  pm.expect(typeof token === \"string\" && token.length > 0, \"fixture OTP is available\").to.eql(true);",
+                      "  pm.collectionVariables.set(\"otp\", token);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR03-043 Accept at sign as a documented special character",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reset-password",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reset-password"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset43@hw06.test\",\n  \"resetToken\": \"{{otp}}\",\n  \"newPassword\": \"Fresh1@a\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"otp\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-043 Accept at sign as a documented special character\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
+                      "pm.expect(data.message).to.be.a(\"string\").and.not.empty;",
+                      "});"
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },
@@ -5419,6 +5860,48 @@
                   }
                 }
               ]
+            },
+            {
+              "name": "TC-FR11-039 B list includes the independently seeded order date",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_b}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/my-orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "my-orders"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR11-039 B list includes the independently seeded order date\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
+                      "pm.expect(data.map(row => row[\"created_at\"])).to.have.members([\"2026-11-20 10:00:00\"]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },
@@ -5840,6 +6323,277 @@
                       "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
                       "pm.expect(data).to.be.an(\"array\");",
                       "pm.expect(data.map(row => row.id).sort((a,b) => a-b)).to.deep.equal([71001,71002,71003,71004,71005,71007]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SETUP cancel confirmed fixture for TC-FR11-040",
+              "request": {
+                "method": "PUT",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_a}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/71007/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "71007",
+                    "cancel"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"SETUP cancel accepted\", () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR11-040 Cancellation is visible in detail for the owner",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_a}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/71007",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "71007"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR11-040 Cancellation is visible in detail for the owner\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
+                      "pm.expect(data).to.be.an(\"object\").and.include({\"id\":71007,\"status\":\"canceled\"});",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR11-041 Cancellation is visible in the owner's list",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_a}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/my-orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "my-orders"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR11-041 Cancellation is visible in the owner's list\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
+                      "const expected = {\"id\":71007,\"status\":\"canceled\"};",
+                      "pm.expect(data.find(row => row.id === expected.id)).to.include(expected);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SETUP place fixture order for TC-FR11-042",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_a}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 112000,\n  \"shipping_address\": \"1 HW06 Test Street\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.unset(\"newOrderId\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"SETUP order created\", () => { pm.response.to.have.status(200); const id = pm.response.json().orderId; pm.expect(id).to.be.a(\"number\"); pm.collectionVariables.set(\"newOrderId\", String(id)); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR11-042 Newly placed order can be read by its owner",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_a}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{newOrderId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{newOrderId}}"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR11-042 Newly placed order can be read by its owner\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
+                      "pm.expect(data).to.be.an(\"object\").and.include({\"status\":\"pending\",\"total_amount\":112000});",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR11-043 Newly placed order appears in owner's history",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_a}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/my-orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "my-orders"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR11-043 Newly placed order appears in owner's history\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
+                      "const id = Number(pm.collectionVariables.get(\"newOrderId\"));",
+                      "pm.expect(data.find(row => row.id === id)).to.include({\"status\":\"pending\",\"total_amount\":112000});",
                       "});"
                     ]
                   }
@@ -10249,6 +11003,537 @@
                   }
                 }
               ]
+            },
+            {
+              "name": "SETUP product snapshot for TC-FR16-040",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"SETUP baseline for TC-FR16-040\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const ids = pm.response.json().map(row => row.id).sort((a,b) => a-b);",
+                      "  pm.collectionVariables.set(\"baseline_TC-FR16-040\", JSON.stringify(ids));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR16-040 Boolean price",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_admin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/import-products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"products\": [\n    {\n      \"name\": \"HW06-FR16-40\",\n      \"price\": true,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR16-040 Boolean price\", () => {",
+                      "const data = pm.response.json();",
+                      "if (pm.response.code >= 400) {",
+                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
+                      "  pm.expect(data).to.be.an(\"object\");",
+                      "} else {",
+                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
+                      "  pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
+                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
+                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
+                      "}",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "VERIFY no change for TC-FR16-040",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR16-040 database effect through product list\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const data = pm.response.json();",
+                      "  const ids = data.map(row => row.id).sort((a,b) => a-b);",
+                      "pm.expect(ids, \"persisted product IDs\").to.deep.equal(JSON.parse(pm.collectionVariables.get(\"baseline_TC-FR16-040\")));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SETUP product snapshot for TC-FR16-041",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"SETUP baseline for TC-FR16-041\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const ids = pm.response.json().map(row => row.id).sort((a,b) => a-b);",
+                      "  pm.collectionVariables.set(\"baseline_TC-FR16-041\", JSON.stringify(ids));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR16-041 Commas in product names after CSV parsing",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_admin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/import-products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"products\": [\n    {\n      \"name\": \"HW06-Set tặng, màu đỏ\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR16-041 Commas in product names after CSV parsing\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
+                      "pm.expect(data.inserted, \"observed success-count field\").to.eql(1);",
+                      "pm.expect(data.errors, \"observed error list\").to.deep.equal([]);",
+                      "pm.expect(data.message).to.be.a(\"string\").and.not.empty;",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "VERIFY persist for TC-FR16-041",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR16-041 database effect through product list\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const data = pm.response.json();",
+                      "  const expected = [{\"name\":\"HW06-Set tặng, màu đỏ\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1}];",
+                      "const before = new Set(JSON.parse(pm.collectionVariables.get(\"baseline_TC-FR16-041\")));",
+                      "const created = data.filter(row => !before.has(row.id));",
+                      "pm.expect(created.length, \"persisted products\").to.eql(expected.length);",
+                      "expected.forEach(want => pm.expect(created.find(actual => actual.name === want.name)).to.include(want));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SETUP product snapshot for TC-FR16-042",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"SETUP baseline for TC-FR16-042\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const ids = pm.response.json().map(row => row.id).sort((a,b) => a-b);",
+                      "  pm.collectionVariables.set(\"baseline_TC-FR16-042\", JSON.stringify(ids));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR16-042 Ten valid product rows persist with a correct success count",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_admin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/import-products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"products\": [\n    {\n      \"name\": \"HW06-FR16-42-1\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"HW06-FR16-42-2\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"HW06-FR16-42-3\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"HW06-FR16-42-4\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"HW06-FR16-42-5\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"HW06-FR16-42-6\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"HW06-FR16-42-7\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"HW06-FR16-42-8\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"HW06-FR16-42-9\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"HW06-FR16-42-10\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR16-042 Ten valid product rows persist with a correct success count\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
+                      "pm.expect(data.inserted, \"observed success-count field\").to.eql(10);",
+                      "pm.expect(data.errors, \"observed error list\").to.deep.equal([]);",
+                      "pm.expect(data.message).to.be.a(\"string\").and.not.empty;",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "VERIFY persist for TC-FR16-042",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR16-042 database effect through product list\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const data = pm.response.json();",
+                      "  const expected = [{\"name\":\"HW06-FR16-42-1\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"HW06-FR16-42-2\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"HW06-FR16-42-3\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"HW06-FR16-42-4\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"HW06-FR16-42-5\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"HW06-FR16-42-6\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"HW06-FR16-42-7\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"HW06-FR16-42-8\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"HW06-FR16-42-9\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1},{\"name\":\"HW06-FR16-42-10\",\"price\":10000,\"description\":\"Sample description\",\"imageUrl\":\"\",\"category_id\":1}];",
+                      "const before = new Set(JSON.parse(pm.collectionVariables.get(\"baseline_TC-FR16-042\")));",
+                      "const created = data.filter(row => !before.has(row.id));",
+                      "pm.expect(created.length, \"persisted products\").to.eql(expected.length);",
+                      "expected.forEach(want => pm.expect(created.find(actual => actual.name === want.name)).to.include(want));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "SETUP product snapshot for TC-FR16-043",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"SETUP baseline for TC-FR16-043\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const ids = pm.response.json().map(row => row.id).sort((a,b) => a-b);",
+                      "  pm.collectionVariables.set(\"baseline_TC-FR16-043\", JSON.stringify(ids));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR16-043 Optional description omitted from a valid row",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_admin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/import-products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"products\": [\n    {\n      \"name\": \"HW06-FR16-43\",\n      \"price\": 10000,\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR16-043 Optional description omitted from a valid row\", () => {",
+                      "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
+                      "pm.expect(data.inserted, \"observed success-count field\").to.eql(1);",
+                      "pm.expect(data.errors, \"observed error list\").to.deep.equal([]);",
+                      "pm.expect(data.message).to.be.a(\"string\").and.not.empty;",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "VERIFY persist for TC-FR16-043",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR16-043 database effect through product list\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const data = pm.response.json();",
+                      "  const expected = [{\"name\":\"HW06-FR16-43\",\"price\":10000,\"imageUrl\":\"\",\"category_id\":1}];",
+                      "const before = new Set(JSON.parse(pm.collectionVariables.get(\"baseline_TC-FR16-043\")));",
+                      "const created = data.filter(row => !before.has(row.id));",
+                      "pm.expect(created.length, \"persisted products\").to.eql(expected.length);",
+                      "expected.forEach(want => pm.expect(created.find(actual => actual.name === want.name)).to.include(want));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
             }
           ]
         },
@@ -10583,6 +11868,239 @@
                   }
                 }
               ]
+            },
+            {
+              "name": "SETUP product snapshot for TC-FR16-039",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"SETUP baseline for TC-FR16-039\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const ids = pm.response.json().map(row => row.id).sort((a,b) => a-b);",
+                      "  pm.collectionVariables.set(\"baseline_TC-FR16-039\", JSON.stringify(ids));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "TC-FR16-039 Reject entire batch when the first row has an empty name",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_admin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/import-products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "import-products"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"products\": [\n    {\n      \"name\": \"\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    },\n    {\n      \"name\": \"HW06-FR16-39-B\",\n      \"price\": 10000,\n      \"description\": \"Sample description\",\n      \"imageUrl\": \"\",\n      \"category_id\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR16-039 Reject entire batch when the first row has an empty name\", () => {",
+                      "const data = pm.response.json();",
+                      "if (pm.response.code >= 400) {",
+                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
+                      "  pm.expect(data).to.be.an(\"object\");",
+                      "} else {",
+                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
+                      "  pm.expect(data.inserted, \"committed row count\").to.eql(0);",
+                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
+                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
+                      "}",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "VERIFY no change for TC-FR16-039",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR16-039 database effect through product list\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const data = pm.response.json();",
+                      "  const ids = data.map(row => row.id).sort((a,b) => a-b);",
+                      "pm.expect(ids, \"persisted product IDs\").to.deep.equal(JSON.parse(pm.collectionVariables.get(\"baseline_TC-FR16-039\")));",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data-driven history sample",
+      "item": [
+        {
+          "name": "DATA sign in as fixture owner",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"Fixture123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset(\"token_data\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DATA fixture login works\", () => { pm.response.to.have.status(200); const token = pm.response.json().token; pm.expect(token).to.be.a(\"string\"); pm.collectionVariables.set(\"token_data\", token); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DATA check expected order IDs",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_data}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/my-orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "my-orders"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DATA expected owner order IDs\", () => { pm.response.to.have.status(200); const expected = pm.iterationData.get(\"expectedIds\"); pm.expect(pm.response.json().map(row => row.id).sort((a,b) => a-b)).to.deep.equal(expected); });"
+                ]
+              }
             }
           ]
         }

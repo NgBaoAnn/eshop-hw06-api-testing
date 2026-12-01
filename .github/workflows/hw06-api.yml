@@ -1,0 +1,82 @@
+name: HW06 API Testing
+
+on:
+  push:
+    branches: [main, ci/one-failure]
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "Pinned SUT revision to use"
+        type: choice
+        options: [ci-baseline, upstream]
+        default: ci-baseline
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    name: EShop Newman suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      HW06_STUDENT_ID: ${{ secrets.HW06_STUDENT_ID }}
+      HW06_VARIANT: ${{ inputs.variant || 'ci-baseline' }}
+      HW06_SUT_DIR: .sut/eshop
+      HW06_RUN_DIR: reports/runs
+    steps:
+      - name: Checkout test suite
+        uses: actions/checkout@v6
+      - name: Use Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies and verify collection
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build:collection
+          git diff --exit-code -- postman/HW06-EShop.postman_collection.json
+      - name: Run EShop and Newman
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${HW06_STUDENT_ID:?set the repository secret HW06_STUDENT_ID}"
+          mkdir -p "$HW06_RUN_DIR" .sut
+          git clone --quiet https://github.com/ttbhanh/eshop-sut.git "$HW06_SUT_DIR"
+          git -C "$HW06_SUT_DIR" checkout --quiet --detach 85af3ba875c88283615e22cb108f13e2fccaf0e9
+          if [[ "$HW06_VARIANT" == ci-baseline ]]; then
+            git -C "$HW06_SUT_DIR" apply "$GITHUB_WORKSPACE/patches/ci-baseline.patch"
+          fi
+          npm ci --prefix "$HW06_SUT_DIR/backend" --no-audit --no-fund
+          node "$HW06_SUT_DIR/backend/server.js" > "$HW06_RUN_DIR/backend.log" 2>&1 &
+          sut_pid=$!
+          trap 'kill "$sut_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in {1..30}; do
+            if curl --silent --fail --max-time 1 --header "X-Student-Id: $HW06_STUDENT_ID" http://127.0.0.1:3000/api/categories > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$ready" != true ]]; then
+            cat "$HW06_RUN_DIR/backend.log"
+            exit 1
+          fi
+          node scripts/seed-hw06.mjs
+          npm run test:api
+      - name: Write result summary
+        if: always()
+        run: |
+          if [[ -s reports/runs/summary.json ]]; then
+            node scripts/ci-summary.mjs >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Archive Newman evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-${{ env.HW06_VARIANT }}
+          path: reports/runs/
+          if-no-files-found: ignore

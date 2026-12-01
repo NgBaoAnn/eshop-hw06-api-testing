@@ -14,7 +14,7 @@ if (!db.prepare("SELECT id FROM users WHERE email = ?").get(principal[0])) throw
 const status = ["pending", "confirmed", "shipping", "delivered", "canceled"];
 try {
   db.exec("BEGIN IMMEDIATE");
-  db.prepare("DELETE FROM orders WHERE id BETWEEN ? AND ?").run(71001, 71007);
+  db.prepare("DELETE FROM orders WHERE id BETWEEN ? AND ? OR user_id IN (SELECT id FROM users WHERE email LIKE ?)").run(71001, 71007, "%@hw06.test");
   db.prepare("DELETE FROM products WHERE name LIKE ? OR name IN (?, ?)").run("HW06-%", "Z", " ");
   db.prepare("DELETE FROM users WHERE email LIKE ?").run("%@hw06.test");
   const insertUser = db.prepare("INSERT INTO users (email, name, password, role) VALUES (?, ?, ?, ?)");

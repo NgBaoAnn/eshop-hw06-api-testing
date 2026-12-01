@@ -44,6 +44,21 @@ function loginCheck(row, password, label, pass) {
 }
 
 function orderSetup(row) {
+  if (row.precondition === "cancel-order") {
+    return requestItem({
+      name: `SETUP cancel confirmed fixture for ${row.id}`, method: "PUT",
+      path: "/api/orders/71007/cancel", role: "a",
+      tests: 'pm.test("SETUP cancel accepted", () => pm.expect(pm.response.code).to.be.within(200, 299));'
+    });
+  }
+  if (row.precondition === "create-order") {
+    return requestItem({
+      name: `SETUP place fixture order for ${row.id}`, method: "POST", path: "/api/checkout",
+      role: "a", body: { total_amount: 112000, shipping_address: "1 HW06 Test Street" },
+      pre: 'pm.collectionVariables.unset("newOrderId");',
+      tests: 'pm.test("SETUP order created", () => { pm.response.to.have.status(200); const id = pm.response.json().orderId; pm.expect(id).to.be.a("number"); pm.collectionVariables.set("newOrderId", String(id)); });'
+    });
+  }
   if (row.precondition === "confirm-order") {
     return requestItem({
       name: `SETUP confirm fixture for ${row.id}`, method: "PUT", path: "/api/admin/orders/71007/status", role: "admin", body: { status: "confirmed" },
@@ -119,10 +134,10 @@ function itemsForCase(row) {
 const student = JSON.parse(readFileSync(new URL("../postman/cases/student.json", import.meta.url), "utf8"));
 export const cases = [...fr03, ...fr11, ...fr16, ...student];
 
-export const folders = ["FR-03", "FR-11", "FR-16"].map(fr => {
+const contractFolders = ["FR-03", "FR-11", "FR-16"].map(fr => {
   const group = cases.filter(row => row.fr === fr);
   const flowCase = row => row.precondition === "otp-and-login"
-    || ["confirm-order", "repeat-detail", "repeat-list"].includes(row.precondition)
+    || ["confirm-order", "repeat-detail", "repeat-list", "cancel-order", "create-order", "late-flow"].includes(row.precondition)
     || row.assertion === "rollback" || row.id === "TC-FR11-029";
   const domain = group.filter(row => !flowCase(row));
   const flows = group.filter(flowCase);
@@ -138,3 +153,20 @@ export const folders = ["FR-03", "FR-11", "FR-16"].map(fr => {
     ],
   };
 });
+
+const dataHistory = {
+  name: "Data-driven history sample",
+  item: [
+    requestItem({
+      name: "DATA sign in as fixture owner", method: "POST", path: "/api/login",
+      body: { email: "{{email}}", password: demoPassword },
+      pre: 'pm.collectionVariables.unset("token_data");',
+      tests: 'pm.test("DATA fixture login works", () => { pm.response.to.have.status(200); const token = pm.response.json().token; pm.expect(token).to.be.a("string"); pm.collectionVariables.set("token_data", token); });',
+    }),
+    requestItem({
+      name: "DATA check expected order IDs", path: "/api/orders/my-orders", role: "data",
+      tests: 'pm.test("DATA expected owner order IDs", () => { pm.response.to.have.status(200); const expected = pm.iterationData.get("expectedIds"); pm.expect(pm.response.json().map(row => row.id).sort((a,b) => a-b)).to.deep.equal(expected); });',
+    }),
+  ],
+};
+export const folders = [...contractFolders, dataHistory];

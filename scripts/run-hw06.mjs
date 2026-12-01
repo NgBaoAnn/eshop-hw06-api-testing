@@ -10,7 +10,7 @@ const output = resolve(process.env.HW06_RUN_DIR ?? "reports/runs");
 mkdirSync(output, { recursive: true });
 
 const collection = JSON.parse(readFileSync("postman/HW06-EShop.postman_collection.json", "utf8"));
-const folders = ["Smoke", "FR-03 Domain", "FR-03 Flows", "FR-11 Domain", "FR-11 Flows", "FR-16 Domain", "FR-16 Flows"];
+const folders = ["Smoke", "Data-driven history sample", "FR-03 Domain", "FR-03 Flows", "FR-11 Domain", "FR-11 Flows", "FR-16 Domain", "FR-16 Flows"];
 const observed = new Map();
 const executionIssues = [];
 const runStats = [];
@@ -22,6 +22,7 @@ function run(folder) {
     newman.run({
       collection,
       folder,
+      ...(folder === "Data-driven history sample" ? { iterationData: "postman/data/order-history.json" } : {}),
       envVar: [{ key: "studentId", value: studentId }, { key: "baseUrl", value: baseUrl }],
       timeoutRequest: 5000,
       reporters: ["htmlextra"],
@@ -71,7 +72,7 @@ const rows = cases.map(row => {
   const outcome = result?.sent && result.checks ? (result.failures.length ? "FAIL" : "PASS") : "BLOCKED";
   return { id: row.id, fr: row.fr, name: row.name, outcome, httpStatus: result?.status ?? null, checks: result?.checks ?? 0, failures: result?.failures ?? [] };
 });
-const records = { baseUrl, revision: "85af3ba875c88283615e22cb108f13e2fccaf0e9", time: new Date().toISOString(), runStats, rows, executionIssues };
+const records = { baseUrl, variant: process.env.HW06_VARIANT ?? "upstream", revision: "85af3ba875c88283615e22cb108f13e2fccaf0e9", time: new Date().toISOString(), runStats, rows, executionIssues };
 writeFileSync(resolve(output, "summary.json"), JSON.stringify(records, null, 2) + "\n");
 for (const fr of ["FR-03", "FR-11", "FR-16"]) {
   const selected = rows.filter(row => row.fr === fr);

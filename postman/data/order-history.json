@@ -1,0 +1,5 @@
+[
+  { "email": "a@hw06.test", "expectedIds": [71001, 71002, 71003, 71004, 71005, 71007] },
+  { "email": "b@hw06.test", "expectedIds": [71006] },
+  { "email": "c@hw06.test", "expectedIds": [] }
+]
