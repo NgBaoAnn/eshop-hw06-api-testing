@@ -6,10 +6,7 @@ if [[ ! -d "$root/.git" ]]; then
   git clone --quiet https://github.com/ttbhanh/eshop-sut.git "$root"
   git -C "$root" checkout --quiet --detach "$uat_revision"
 fi
-if [[ "$(git -C "$root" rev-parse HEAD)" != "$uat_revision" ]]; then
-  echo "Unexpected EShop revision at $root" >&2
-  exit 1
-fi
+node "$(dirname "$0")/verify-sut.mjs" "$root" upstream
 if [[ ! -d "$root/backend/node_modules" ]]; then
   npm ci --prefix "$root/backend" --no-audit --no-fund
 fi

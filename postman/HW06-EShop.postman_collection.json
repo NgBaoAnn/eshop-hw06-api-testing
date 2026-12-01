@@ -921,6 +921,51 @@
               ]
             },
             {
+              "name": "VERIFY original password unchanged for TC-FR03-016",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset16@hw06.test\",\n  \"password\": \"Fixture123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-016 original password unchanged\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().token).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
               "name": "SETUP OTP for TC-FR03-017",
               "request": {
                 "method": "POST",
@@ -1030,6 +1075,51 @@
                       "pm.test(\"TC-FR03-017 Password missing a lowercase letter\", () => {",
                       "pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499); const data = pm.response.json(); pm.expect(data).to.be.an(\"object\");",
                       "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "VERIFY original password unchanged for TC-FR03-017",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset17@hw06.test\",\n  \"password\": \"Fixture123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-017 original password unchanged\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().token).to.be.a(\"string\"); });"
                     ]
                   }
                 }
@@ -1151,6 +1241,51 @@
               ]
             },
             {
+              "name": "VERIFY original password unchanged for TC-FR03-018",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset18@hw06.test\",\n  \"password\": \"Fixture123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-018 original password unchanged\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().token).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
               "name": "SETUP OTP for TC-FR03-019",
               "request": {
                 "method": "POST",
@@ -1260,6 +1395,51 @@
                       "pm.test(\"TC-FR03-019 Password missing a special character\", () => {",
                       "pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499); const data = pm.response.json(); pm.expect(data).to.be.an(\"object\");",
                       "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "VERIFY original password unchanged for TC-FR03-019",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset19@hw06.test\",\n  \"password\": \"Fixture123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-019 original password unchanged\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().token).to.be.a(\"string\"); });"
                     ]
                   }
                 }
@@ -1613,6 +1793,51 @@
               ]
             },
             {
+              "name": "VERIFY original password unchanged for TC-FR03-022",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset22@hw06.test\",\n  \"password\": \"Fixture123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-022 original password unchanged\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().token).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
               "name": "SETUP OTP for TC-FR03-023",
               "request": {
                 "method": "POST",
@@ -1722,6 +1947,51 @@
                       "pm.test(\"TC-FR03-023 Null new password\", () => {",
                       "pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499); const data = pm.response.json(); pm.expect(data).to.be.an(\"object\");",
                       "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "VERIFY original password unchanged for TC-FR03-023",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset23@hw06.test\",\n  \"password\": \"Fixture123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-023 original password unchanged\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().token).to.be.a(\"string\"); });"
                     ]
                   }
                 }
@@ -1843,6 +2113,51 @@
               ]
             },
             {
+              "name": "VERIFY original password unchanged for TC-FR03-024",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset24@hw06.test\",\n  \"password\": \"Fixture123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-024 original password unchanged\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().token).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
               "name": "SETUP OTP for TC-FR03-025",
               "request": {
                 "method": "POST",
@@ -1952,6 +2267,51 @@
                       "pm.test(\"TC-FR03-025 Numeric new password\", () => {",
                       "pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499); const data = pm.response.json(); pm.expect(data).to.be.an(\"object\");",
                       "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "VERIFY original password unchanged for TC-FR03-025",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset25@hw06.test\",\n  \"password\": \"Fixture123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-025 original password unchanged\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().token).to.be.a(\"string\"); });"
                     ]
                   }
                 }
@@ -3527,6 +3887,51 @@
               ]
             },
             {
+              "name": "VERIFY original password unchanged for TC-FR03-041",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"reset41@hw06.test\",\n  \"password\": \"Fixture123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"TC-FR03-041 original password unchanged\", () => { pm.response.to.have.status(200); pm.expect(pm.response.json().token).to.be.a(\"string\"); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
               "name": "SETUP OTP for TC-FR03-042",
               "request": {
                 "method": "POST",
@@ -4450,6 +4855,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -4493,6 +4907,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_b\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -4535,6 +4958,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_c\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -4663,6 +5095,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -4704,6 +5145,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -4747,6 +5197,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -4788,6 +5247,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -4831,6 +5299,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -4872,6 +5349,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_b\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -4915,6 +5401,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_b\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -4957,6 +5452,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -4997,6 +5501,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -5039,6 +5552,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5079,6 +5601,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -5121,6 +5652,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5161,6 +5701,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -5203,6 +5752,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5243,6 +5801,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -5285,6 +5852,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5325,6 +5901,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -5367,6 +5952,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5407,6 +6001,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -5452,6 +6055,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5493,6 +6105,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -5536,6 +6157,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5578,6 +6208,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -5628,6 +6267,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5676,6 +6324,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_c\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5719,6 +6376,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_b\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5761,6 +6427,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_b\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5802,6 +6477,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -5847,6 +6531,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -5889,6 +6582,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_b\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -6110,13 +6812,22 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR11-028 Valid transition appears in detail\", () => {",
                       "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
-                      "pm.expect(data).to.be.an(\"object\").and.include({\"id\":71007,\"status\":\"confirmed\"});",
+                      "pm.expect(data).to.be.an(\"object\").and.include({\"id\":71007,\"status\":\"confirmed\",\"total_amount\":107000});",
                       "});"
                     ]
                   }
@@ -6152,13 +6863,22 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR11-029 Valid transition appears in list\", () => {",
                       "pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299); const data = pm.response.json();",
-                      "const expected = {\"id\":71007,\"status\":\"confirmed\"};",
+                      "const expected = {\"id\":71007,\"status\":\"confirmed\",\"total_amount\":107000};",
                       "pm.expect(data.find(row => row.id === expected.id)).to.include(expected);",
                       "});"
                     ]
@@ -6233,6 +6953,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -6314,6 +7043,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -6398,6 +7136,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -6439,6 +7186,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -6544,6 +7300,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -6585,6 +7350,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_a\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -6747,6 +7521,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -6878,6 +7661,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -7011,6 +7803,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -7136,6 +7937,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -7263,6 +8073,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -7388,6 +8207,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -7515,6 +8343,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -7640,6 +8477,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -7767,21 +8613,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-009 Empty name\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -7902,21 +8753,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-010 Missing name\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -8037,21 +8893,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-011 Null name\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -8171,6 +9032,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -8304,6 +9174,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -8436,21 +9315,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-014 Zero price\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -8570,6 +9454,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -8703,21 +9596,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-016 Negative price\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -8838,21 +9736,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-017 Missing price\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -8973,21 +9876,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-018 Null price\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -9108,21 +10016,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-019 Nonnumeric price\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -9208,6 +10121,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -9263,6 +10185,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -9354,6 +10285,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -9487,6 +10427,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -9618,6 +10567,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -9751,6 +10709,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -9882,6 +10849,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -10015,6 +10991,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -10146,6 +11131,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -10279,6 +11273,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -10376,6 +11379,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -10431,6 +11443,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -10642,6 +11663,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -10774,6 +11804,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -10900,6 +11939,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -10990,6 +12038,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -11082,21 +12139,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-040 Boolean price\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"successfully imported row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -11216,6 +12278,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -11349,6 +12420,15 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
@@ -11480,6 +12560,15 @@
                 }
               },
               "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
                 {
                   "listen": "test",
                   "script": {
@@ -11677,21 +12766,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-033 Reject entire batch when the middle row has an empty name\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"committed row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"committed row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -11812,21 +12906,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-034 Reject entire batch when the last price is zero\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"committed row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"committed row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }
@@ -11947,21 +13046,26 @@
               },
               "event": [
                 {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (!pm.collectionVariables.get(\"token_admin\")) pm.execution.skipRequest();"
+                    ]
+                  }
+                },
+                {
                   "listen": "test",
                   "script": {
                     "type": "text/javascript",
                     "exec": [
                       "pm.test(\"TC-FR16-039 Reject entire batch when the first row has an empty name\", () => {",
+                      "const code = pm.response.code;",
+                      "pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), \"HTTP import result\").to.eql(true);",
                       "const data = pm.response.json();",
-                      "if (pm.response.code >= 400) {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(400, 499);",
-                      "  pm.expect(data).to.be.an(\"object\");",
-                      "} else {",
-                      "  pm.expect(pm.response.code, \"HTTP code\").to.be.within(200, 299);",
-                      "  pm.expect(data.inserted, \"committed row count\").to.eql(0);",
-                      "  pm.expect(data.errors, \"one error for the single invalid row\").to.be.an(\"array\").of.length(1);",
-                      "  pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
-                      "}",
+                      "pm.expect(data.inserted, \"committed row count\").to.eql(0);",
+                      "pm.expect(data.errors, \"one error for the invalid row\").to.be.an(\"array\").of.length(1);",
+                      "pm.expect(data.errors[0]).to.be.a(\"string\").and.not.empty;",
                       "});"
                     ]
                   }

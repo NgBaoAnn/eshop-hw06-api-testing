@@ -2,9 +2,14 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import newman from "newman";
 import { cases } from "./suite.mjs";
+import { outcomeFor } from "./run-outcome.mjs";
+import { verifySut } from "./verify-sut.mjs";
 
 const studentId = process.env.HW06_STUDENT_ID;
 if (!/^\d+$/.test(studentId ?? "")) throw new Error("Set HW06_STUDENT_ID to your student ID.");
+const variant = process.env.HW06_VARIANT ?? "upstream";
+const revision = verifySut(process.env.HW06_SUT_DIR, variant);
+if (new Set(cases.map(row => row.id)).size !== cases.length) throw new Error("Duplicate test case ID.");
 const baseUrl = process.env.HW06_BASE_URL ?? "http://127.0.0.1:3000";
 const output = resolve(process.env.HW06_RUN_DIR ?? "reports/runs");
 mkdirSync(output, { recursive: true });
@@ -69,10 +74,10 @@ for (const folder of folders) {
 
 const rows = cases.map(row => {
   const result = observed.get(row.id);
-  const outcome = result?.sent && result.checks ? (result.failures.length ? "FAIL" : "PASS") : "BLOCKED";
+  const outcome = outcomeFor(result);
   return { id: row.id, fr: row.fr, name: row.name, outcome, httpStatus: result?.status ?? null, checks: result?.checks ?? 0, failures: result?.failures ?? [] };
 });
-const records = { baseUrl, variant: process.env.HW06_VARIANT ?? "upstream", revision: "85af3ba875c88283615e22cb108f13e2fccaf0e9", time: new Date().toISOString(), runStats, rows, executionIssues };
+const records = { baseUrl, variant, revision, time: new Date().toISOString(), runStats, rows, executionIssues };
 writeFileSync(resolve(output, "summary.json"), JSON.stringify(records, null, 2) + "\n");
 for (const fr of ["FR-03", "FR-11", "FR-16"]) {
   const selected = rows.filter(row => row.fr === fr);

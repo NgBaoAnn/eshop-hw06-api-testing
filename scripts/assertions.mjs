@@ -21,6 +21,15 @@ pm.expect(data.status).to.be.a("string");`,
 pm.expect(data).to.be.an("object");`,
 };
 
+function invalidBatch(countLabel) {
+  return `const code = pm.response.code;
+pm.expect((code >= 200 && code < 300) || (code >= 400 && code < 500), "HTTP import result").to.eql(true);
+${json}
+pm.expect(data.inserted, ${values(countLabel)}).to.eql(0);
+pm.expect(data.errors, "one error for the invalid row").to.be.an("array").of.length(1);
+pm.expect(data.errors[0]).to.be.a("string").and.not.empty;`;
+}
+
 export function sourceFor({ id, name, assertion, expectedOrder, ids, values: expectedValues, field, body }) {
   const check = {
     ...sharedAssertions,
@@ -51,26 +60,8 @@ data.forEach(row => pm.expect(row.created_at).to.match(/^\\d{4}-\\d{2}-\\d{2} \\
 pm.expect(data.inserted, "observed success-count field").to.eql(${body?.products?.length});
 pm.expect(data.errors, "observed error list").to.deep.equal([]);
 pm.expect(data.message).to.be.a("string").and.not.empty;`,
-    rowReject: `${json}
-if (pm.response.code >= 400) {
-  ${statusRange(400, 499)}
-  pm.expect(data).to.be.an("object");
-} else {
-  ${statusRange(200, 299)}
-  pm.expect(data.inserted, "successfully imported row count").to.eql(0);
-  pm.expect(data.errors, "one error for the single invalid row").to.be.an("array").of.length(1);
-  pm.expect(data.errors[0]).to.be.a("string").and.not.empty;
-}`,
-    rollback: `${json}
-if (pm.response.code >= 400) {
-  ${statusRange(400, 499)}
-  pm.expect(data).to.be.an("object");
-} else {
-  ${statusRange(200, 299)}
-  pm.expect(data.inserted, "committed row count").to.eql(0);
-  pm.expect(data.errors, "one error for the single invalid row").to.be.an("array").of.length(1);
-  pm.expect(data.errors[0]).to.be.a("string").and.not.empty;
-}`,
+    rowReject: invalidBatch("successfully imported row count"),
+    rollback: invalidBatch("committed row count"),
   }[assertion];
   if (!check) throw new Error(`Unknown assertion for ${id}: ${assertion}`);
   return `pm.test(${values(`${id} ${name}`)}, () => {\n${check}\n});`;

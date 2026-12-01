@@ -5,6 +5,7 @@ import { fr03, demoPassword } from "../postman/cases/fr03.mjs";
 import { fr11 } from "../postman/cases/fr11.mjs";
 import { fr16 } from "../postman/cases/fr16.mjs";
 
+const originalPasswordChecks = new Set([14, 16, 17, 18, 19, 22, 23, 24, 25, 41]);
 const userEmails = { a: "a@hw06.test", b: "b@hw06.test", c: "c@hw06.test", admin: "admin@eshop.com" };
 function itemForLogin(role) {
   return requestItem({
@@ -117,7 +118,9 @@ function itemsForCase(row) {
       verify.push(loginCheck(row, row.body.newPassword, "new password works", true));
       verify.push(loginCheck(row, demoPassword, "old password rejected", false));
     }
-    if (row.id === "TC-FR03-014") verify.push(loginCheck(row, demoPassword, "original password unchanged", true));
+    if (originalPasswordChecks.has(Number(row.id.split("-").at(-1)))) {
+      verify.push(loginCheck(row, demoPassword, "original password unchanged", true));
+    }
   }
   if (row.fr === "FR-11") {
     const readSetup = orderSetup(row);
@@ -128,10 +131,14 @@ function itemsForCase(row) {
     setup.push(productRead(row, "snapshot"));
     verify.push(productRead(row, row.assertion === "import" ? "persist" : "no change"));
   }
+  if (row.role && userEmails[row.role]) {
+    const authReady = `if (!pm.collectionVariables.get("token_${row.role}")) pm.execution.skipRequest();`;
+    pre = [pre, authReady].filter(Boolean).join("\n");
+  }
   return [...setup, requestItem({ ...row, name: `${row.id} ${row.name}`, body, pre, tests: sourceFor(row) }), ...verify];
 }
 
-const student = JSON.parse(readFileSync(new URL("../postman/cases/student.json", import.meta.url), "utf8"));
+export const student = JSON.parse(readFileSync(new URL("../postman/cases/student.json", import.meta.url), "utf8"));
 export const cases = [...fr03, ...fr11, ...fr16, ...student];
 
 const contractFolders = ["FR-03", "FR-11", "FR-16"].map(fr => {

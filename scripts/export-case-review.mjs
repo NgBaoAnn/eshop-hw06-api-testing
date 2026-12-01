@@ -1,5 +1,23 @@
-import { readFileSync, writeFileSync } from "node:fs";
-import { cases } from "./suite.mjs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { cases, folders, student } from "./suite.mjs";
+
+const reviewPath = "reports/case-review.md";
+const studentIds = new Set(student.map(row => row.id));
+const savedDecisions = new Map();
+if (existsSync(reviewPath)) {
+  for (const line of readFileSync(reviewPath, "utf8").split("\n")) {
+    const cells = line.split(/(?<!\\)\|/).map(cell => cell.trim());
+    if (/^TC-FR(?:03|11|16)-\d{3}$/.test(cells[1] ?? "")) {
+      savedDecisions.set(cells[1], cells.at(-2)?.replaceAll("\\|", "|") ?? "");
+    }
+  }
+}
+
+const caseFolder = new Map(folders.flatMap(group =>
+  (group.item ?? []).flatMap(folder => (folder.item ?? [])
+    .filter(item => /^TC-FR(?:03|11|16)-\d{3}/.test(item.name))
+    .map(item => [item.name.split(" ")[0], folder.name.toLowerCase().replaceAll(" ", "-")]))
+));
 
 const result = JSON.parse(readFileSync("reports/runs/summary.json", "utf8"));
 const byId = Object.fromEntries(result.rows.map(row => [row.id, row]));
@@ -31,8 +49,8 @@ const statusSpec = {
   orders: "2xx, array có tập ID đúng theo fixture",
   jsonMedia: "2xx và Content-Type JSON",
   import: "2xx, số nhập = cỡ lô, không có lỗi, đọc lại hàng đã lưu",
-  rowReject: "4xx hoặc báo cáo có đúng một dòng lỗi, không lưu sản phẩm",
-  rollback: "4xx hoặc báo cáo có lỗi và không có dòng lưu, dữ liệu giữ nguyên",
+  rowReject: "2xx/4xx, báo cáo có đúng một lý do lỗi và số nhập 0, không lưu sản phẩm",
+  rollback: "2xx/4xx, báo cáo có lý do lỗi và số nhập 0, dữ liệu giữ nguyên",
   robust: "2xx/4xx JSON; dựa trên hành vi độ bền, cần xác nhận contract",
 };
 const lines = [
@@ -48,15 +66,15 @@ for (const fr of ["FR-03", "FR-11", "FR-16"]) {
     "| --- | --- | --- | --- | --- | --- | --- |");
   for (const row of cases.filter(row => row.fr === fr)) {
     const suffix = Number(row.id.split("-").at(-1));
-    const [label, why] = specs[fr][suffix] ?? ["VALID", `Ca có expected theo ${row.source}; các giá trị fixture được kiểm tra riêng.`];
+    const [label, why] = studentIds.has(row.id) ? ["SV", row.rationale ?? ""] : specs[fr][suffix] ?? ["VALID", `Ca có expected theo ${row.source}; các giá trị fixture được kiểm tra riêng.`];
     const actual = byId[row.id];
-    lines.push(`| ${[row.id, `${row.name} (${row.partition})`, statusSpec[row.assertion] ?? "2xx và thuộc tính theo fixture", label, why, actual?.outcome ?? "CHƯA CHẠY", ""].map(cell).join(" | ")} |`);
+    lines.push(`| ${[row.id, `${row.name} (${row.partition})`, statusSpec[row.assertion] ?? "2xx và thuộc tính theo fixture", label, why, actual?.outcome ?? "CHƯA CHẠY", savedDecisions.get(row.id) ?? ""].map(cell).join(" | ")} |`);
   }
   lines.push("");
 }
-writeFileSync("reports/case-review.md", lines.join("\n"));
+writeFileSync(reviewPath, lines.join("\n"));
 writeFileSync("reports/runs/case-manifest.json", JSON.stringify(cases.map(row => {
   const suffix = Number(row.id.split("-").at(-1));
-  const [audit, rationale] = specs[row.fr][suffix] ?? ["VALID", `Expected theo ${row.source}; dữ liệu fixture được xác minh độc lập.`];
-  return { ...row, authority: "AI", audit, rationale, expected: statusSpec[row.assertion] ?? "2xx và thuộc tính theo fixture" };
+  const [audit, rationale] = studentIds.has(row.id) ? ["SV", row.rationale ?? ""] : specs[row.fr][suffix] ?? ["VALID", `Expected theo ${row.source}; dữ liệu fixture được xác minh độc lập.`];
+  return { ...row, authority: studentIds.has(row.id) ? "SV" : suffix > 38 ? "AI bổ sung" : "AI", studentDecision: savedDecisions.get(row.id) ?? "", folder: caseFolder.get(row.id), audit, rationale, expected: statusSpec[row.assertion] ?? "2xx và thuộc tính theo fixture" };
 }), null, 2) + "\n");
