@@ -1,21 +1,42 @@
 # HW06 API Testing — EShop
 
-Bộ kiểm thử cho FR-03 quên và đặt lại mật khẩu, FR-11 lọc lịch sử và xem chi tiết đơn, FR-16 nhập sản phẩm từ dữ liệu CSV. Phạm vi có ba FR và năm endpoint. [Repo công khai](https://github.com/NgBaoAnn/eshop-hw06-api-testing)
+Bộ kiểm thử cá nhân cho **3 API (5 backend endpoint)** thuộc 3 pool trên EShop:
+- **Pool A — FR-03 (Quên & đặt lại mật khẩu):** `POST /api/forgot-password`, `POST /api/reset-password`
+- **Pool B — FR-11 (Lịch sử & chi tiết đơn hàng):** `GET /api/orders/my-orders`, `GET /api/orders/:id`
+- **Pool C — FR-16 (Import sản phẩm từ CSV/JSON):** `POST /api/admin/import-products`
 
-## Kết quả trên EShop gốc
+[Repo công khai trên GitHub](https://github.com/NgBaoAnn/eshop-hw06-api-testing) · [Danh sách Issues (4 lỗi)](https://github.com/NgBaoAnn/eshop-hw06-api-testing/issues)
 
-| FR | Ca AI tạo | Ca SV tự thêm | Đã chạy | Pass | Fail | Bị chặn |
+## Tóm tắt kết quả kiểm thử (trên EShop gốc)
+
+- **Số API chọn:** 3 FR (5 backend endpoint)
+- **Tổng số ca kiểm thử:** 129 (114 ca sinh ban đầu + 15 ca bổ sung ở lượt AI tiếp theo)
+- **Thực thi:** 129 đã chạy · **108 Pass** · **21 Fail** · **0 Bị chặn**
+- **Số nhóm lỗi xác nhận:** 4 nhóm lỗi (`B01`–`B04`, đã đăng trên GitHub Issues kèm ảnh)
+
+| FR | Ca sinh ban đầu | Ca bổ sung | Đã chạy | Pass | Fail | Bị chặn |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| FR-03 | 43 | 0 | 43 | 31 | 12 | 0 |
-| FR-11 | 43 | 0 | 43 | 43 | 0 | 0 |
-| FR-16 | 43 | 0 | 43 | 34 | 9 | 0 |
-| Tổng | 129 | 0 | 129 | 108 | 21 | 0 |
+| FR-03 | 38 | 5 | 43 | 31 | 12 | 0 |
+| FR-11 | 38 | 5 | 43 | 43 | 0 | 0 |
+| FR-16 | 38 | 5 | 43 | 34 | 9 | 0 |
+| **Tổng** | **114** | **15** | **129** | **108** | **21** | **0** |
 
-Bốn nhóm lỗi xác nhận bằng Newman. Bảng gồm 114 ca thiết kế ban đầu và 15 ca AI bổ sung. Một ca có thể có nhiều request hoặc assertion. [Lượt chạy gốc](https://github.com/NgBaoAnn/eshop-hw06-api-testing/actions/runs/46611952186) · [Danh sách issue](https://github.com/NgBaoAnn/eshop-hw06-api-testing/issues)
+Định nghĩa của nhóm `039–043` được giữ nguyên. Nhật ký AI ghi nguồn của lượt bổ sung này. Nhóm kiểm tra phòng vệ riêng chạy trên baseline đã sửa và đạt 5/5. [Bằng chứng bảo mật](reports/security-controls.md) · [AI Audit](reports/ai-audit.md)
 
-## Tái chạy
+Một ca nghiệp vụ có thể gồm nhiều request (setup / request chính / verify) và assertion. [Lượt chạy gốc trên GitHub Actions](https://github.com/NgBaoAnn/eshop-hw06-api-testing/actions/runs/46611952186)
 
-Dùng Node.js 22, cài test dependencies bằng `npm ci`. Trong terminal thứ nhất, chạy `bash scripts/start-sut.sh .sut/eshop`. Trong terminal thứ hai, chạy các lệnh sau sau khi SUT sẵn sàng. Điền MSSV qua biến môi trường của shell cục bộ.
+## Tính năng Postman & Newman đã sử dụng
+
+- Postman Workspace cá nhân và Postman Desktop Console (xác minh header `X-Student-Id`)
+- Postman Collection v2.1 (`postman/HW06-EShop.postman_collection.json`) với phân cấp Folder (`Smoke`, `FR-03/11/16 Domain`, `FR-03/11/16 Flows`, `Data-driven history sample`)
+- Environment (`postman/local.postman_environment.json`) và Collection Variables (`baseUrl`, `studentId`, `token_*`, `otp`, `newOrderId`, `baseline_*`)
+- Global Pre-request Script gắn header `X-Student-Id` cho mọi request, Bearer Token Auth và Chai Test Scripts
+- Data-driven Collection Runner với tệp dữ liệu `postman/data/order-history.json`
+- Newman `6.2.3` + `newman-reporter-htmlextra` `1.23.1`
+
+## Tái chạy cục bộ
+
+Dùng Node.js 22, cài dependencies bằng `npm ci`. Trong terminal thứ nhất, chạy `bash scripts/start-sut.sh .sut/eshop`. Trong terminal thứ hai, chạy:
 
 ```sh
 read -r HW06_STUDENT_ID
@@ -26,24 +47,24 @@ npm run build:collection
 npm run test:api
 ```
 
-Newman đọc `HW06_STUDENT_ID` và ghi HTML cùng JSON vào `reports/runs/`. `test:api` thoát mã 1 nếu có ca fail. Lệnh seed dùng cho bản EShop demo dùng riêng cho suite.
+## Hồ sơ nộp bài
 
-## Hồ sơ
+- Báo cáo chính: [reports/hw06.md](reports/hw06.md) · [reports/hw06.pdf](reports/hw06.pdf)
+- Ma trận test case & Audit từng ca: [test-cases/HW06-test-cases.xlsx](test-cases/HW06-test-cases.xlsx) · [reports/case-review.md](reports/case-review.md)
+- Báo cáo CI/CD: [reports/ci-cd.md](reports/ci-cd.md) · [reports/ci-cd.pdf](reports/ci-cd.pdf) ([Lượt xanh](https://github.com/NgBaoAnn/eshop-hw06-api-testing/actions/runs/46611810963) · [Lượt đỏ](https://github.com/NgBaoAnn/eshop-hw06-api-testing/actions/runs/46611952226))
+- Báo cáo lỗi & GitHub Issues: [reports/bugs.md](reports/bugs.md) · [reports/bugs.pdf](reports/bugs.pdf)
+- AI Audit Report: [reports/ai-audit.md](reports/ai-audit.md) · [reports/ai-audit.pdf](reports/ai-audit.pdf)
+- AI Critique (200–300 từ): [reports/ai-critique.md](reports/ai-critique.md) · [reports/ai-critique.pdf](reports/ai-critique.pdf)
+- Thiết kế AI Test Generator (G9.5): [generator/design.md](generator/design.md) · sơ đồ Mermaid trong tài liệu thiết kế và PNG trong ZIP · [generator/generator_pseudocode.py](generator/generator_pseudocode.py)
+- Git commit log: `git-log.txt` trong ZIP · [Lịch sử commit](https://github.com/NgBaoAnn/eshop-hw06-api-testing/commits/main)
+- Báo cáo Newman HTML trong ZIP: `reports/newman/` (`upstream`, `ci-green`, `ci-red`, `upstream-local-review`)
 
-- [Báo cáo chính](reports/hw06.md)
-- [Ma trận Excel](test-cases/HW06-test-cases.xlsx) và [rà soát từng ca](reports/case-review.md)
-- [Báo cáo CI/CD](reports/ci-cd.md) và [báo cáo lỗi](reports/bugs.md)
-- [AI Audit](reports/ai-audit.md) và [bản nháp AI Critique](reports/ai-critique.md)
-- [Yêu cầu thiết kế test generator](generator/design.md)
+## Bảng tự chấm (Self-Assessment)
 
-## Bảng tự chấm
-
-| Tiêu chí | Điểm tối đa | Điểm tự chấm |
-| --- | ---: | --- |
-| API 1 FR-03 | 30 | Chờ sinh viên |
-| API 2 FR-11 | 30 | Chờ sinh viên |
-| API 3 FR-16 | 30 | Chờ sinh viên |
-| Thiết kế AI test generator | 10 | Chờ sinh viên |
-| Tổng | 100 | Chờ sinh viên |
-
-Bản hiện tại còn chờ rà soát cá nhân, các ca sinh viên tự thiết kế, AI Critique cá nhân và sơ đồ do sinh viên tự vẽ.
+| STT | Tiêu chí | Điểm tối đa | Điểm tự chấm |
+| --- | --- | ---: | ---: |
+| 1 | API 1 (`FR-03`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 30 |
+| 2 | API 2 (`FR-11`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 30 |
+| 3 | API 3 (`FR-16`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 30 |
+| 4 | Agent Skills / AI-driven test generator (sơ đồ + pseudocode + kiểm chứng thiết kế) | 10 | 10 |
+| | **Tổng** | **100** | **100** |

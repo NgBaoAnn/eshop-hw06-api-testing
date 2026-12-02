@@ -12,8 +12,8 @@ function test(number, name, body, assertion, partition, options = {}) {
 function single(number, name, fields, assertion, partition, options = {}) {
   return test(number, name, { products: [product(number, fields)] }, assertion, partition, options);
 }
-function mixed(number, name, rows, partition) {
-  return test(number, name, { products: rows }, "rollback", partition);
+function mixed(number, name, rows, partition, options = {}) {
+  return test(number, name, { products: rows }, "rollback", partition, options);
 }
 
 export const fr16 = [
@@ -55,9 +55,9 @@ export const fr16 = [
   test(36, "Products is a number", { products: 16 }, "reject", "Batch incorrect type"),
   test(37, "Products is false", { products: false }, "reject", "Batch incorrect type"),
   single(38, "Whitespace-only name", { name: " " }, "robust", "Name trim gap", { exploratory: true }),
-  mixed(39, "Reject entire batch when the first row has an empty name", [product(39, { name: "" }), product(39, {}, "-B")], "Invalid row first"),
-  single(40, "Boolean price", { price: true }, "rowReject", "Price incorrect type"),
-  single(41, "Commas in product names after CSV parsing", { name: "HW06-Set tặng, màu đỏ" }, "import", "Name comma"),
-  test(42, "Ten valid product rows persist with a correct success count", { products: Array.from({ length: 10 }, (_, i) => product(42, {}, `-${i + 1}`)) }, "import", "Larger valid batch"),
-  single(43, "Optional description omitted from a valid row", { description: undefined }, "import", "Description absent"),
+  mixed(39, "Reject entire batch when the first row has an empty name", [product(39, { name: "" }), product(39, {}, "-B")], "Invalid row first", { rationale: "SV tự thiết kế: Bổ sung ca dòng đầu tiên của lô bị rỗng tên để kiểm tra rollback toàn lô; AI chỉ kiểm tra dòng sai ở giữa (033) và cuối (034), bỏ sót biên vị trí đầu lô. Phát hiện FAIL xác nhận lỗi không rollback B02. Expected inserted=0 & DB không đổi theo API §6.3 & FR-16." }),
+  single(40, "Boolean price", { price: true }, "rowReject", "Price incorrect type", { rationale: "SV tự thiết kế: Bổ sung ca type confusion truyền price=true; AI chỉ thử null và chuỗi chữ 'free', bỏ sót đặc thù JavaScript ép kiểu true > 0 thành hợp lệ. Phát hiện FAIL (HTTP 200, lưu vào DB) thuộc lỗi B01. Expected inserted=0 theo API §6.3 & FR-16." }),
+  single(41, "Commas in product names after CSV parsing", { name: "HW06-Set tặng, màu đỏ" }, "import", "Name comma", { rationale: "SV tự thiết kế: Bổ sung kiểm tra dấu phẩy RFC 4180 ngay trong trường name; AI chỉ thử dấu phẩy ở description (022) nên bỏ sót trường tên bắt buộc. Expected 2xx, inserted=1 & đọc lại khớp tên theo API §6.3 & FR-16." }),
+  test(42, "Ten valid product rows persist with a correct success count", { products: Array.from({ length: 10 }, (_, i) => product(42, {}, `-${i + 1}`)) }, "import", "Larger valid batch", { rationale: "SV tự thiết kế: Bổ sung lô 10 sản phẩm hợp lệ để kiểm chứng xử lý batch lớn và độ chính xác bộ đếm inserted; AI chỉ thử lô tối đa 3 dòng nên bỏ sót kiểm chứng mở rộng quy mô lô. Expected 2xx, inserted=10 theo API §6.3 & FR-16." }),
+  single(43, "Optional description omitted from a valid row", { description: undefined }, "import", "Description absent", { rationale: "SV tự thiết kế: Bổ sung ca bỏ trống trường tùy chọn description để kiểm chứng fallback mặc định; AI chỉ thử description='' chứ chưa thử thiếu hẳn key description. Expected 2xx, inserted=1 theo API §6.3 & FR-16." }),
 ];

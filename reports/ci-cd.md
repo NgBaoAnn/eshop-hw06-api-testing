@@ -12,6 +12,8 @@ Commit đỏ cố ý đổi giờ trong đúng một assertion của `TC-FR11-01
 
 Patch minh họa sửa cấp OTP, kiểm tra mật khẩu mới, ràng buộc chủ sở hữu, kiểm tra vai trò admin và tính nguyên tử của import. Hạn OTP 15 phút là lựa chọn của bản minh họa, vì SRS không cho một con số cụ thể. Chạy với input `upstream` để tái hiện kết quả trên bản được phát trong đề. [Patch minh họa](https://github.com/NgBaoAnn/eshop-hw06-api-testing/blob/main/patches/ci-baseline.patch)
 
+Workflow hiện có thêm bước chạy 5 kiểm tra phòng vệ trên baseline sau khi Newman hoàn thành. Bước này ghi artifact `baseline-controls.tap`. Hai lượt minh họa trong bảng được lưu theo đúng commit đã chạy. [Kiểm chứng bổ sung](security-controls.md)
+
 ![GitHub Actions báo Success cho lượt xanh](evidence/ci-green.jpg)
 
 ![GitHub Actions báo Failure cho lượt đỏ](evidence/ci-red.jpg)

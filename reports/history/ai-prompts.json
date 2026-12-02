@@ -12,7 +12,7 @@
     "tool": "OpenAI Codex",
     "time": "2026-12-01T15:32:15.898+07:00",
     "prompt": "thực hiện theo kế hoạch để hoàn thành homework đầy đủ 100 điểm, có vấn đề gì thì hỏi tui",
-    "output": "AI dựng suite, sinh ca và chạy Newman trên bản EShop gốc.",
+    "output": "AI dựng suite, sinh 114 ca ứng viên (38 ca/FR) và chạy Newman trên bản EShop gốc.",
     "outputReferences": [
       "../postman/cases/",
       "case-review.md",
@@ -33,7 +33,7 @@
     "tool": "OpenAI Codex",
     "time": "2026-12-01T15:36:03.382+07:00",
     "prompt": "bạn hãy tự thiết kế và vẽ giùm tôi",
-    "output": "AI ghi rõ yêu cầu sơ đồ tự vẽ và cung cấp đề xuất có ghi nguồn AI.",
+    "output": "AI ghi rõ yêu cầu sơ đồ tự vẽ và cung cấp đề xuất ban đầu trong generator/design.md.",
     "outputReferences": [
       "../generator/design.md"
     ]
@@ -56,6 +56,34 @@
     "outputReferences": [
       "../postman/cases/",
       "case-review.md"
+    ]
+  },
+  {
+    "tool": "Antigravity AI Assistant",
+    "time": "2026-12-02T10:53:48+07:00",
+    "prompt": "Yêu cầu hoàn thiện các phần cá nhân, cập nhật báo cáo, tự chấm và đóng gói bài.",
+    "output": "Hoàn tất rà soát cá nhân (Quyết định SV) cho toàn bộ 129 ca trên Excel và Markdown, chuyển nguồn 15 ca bổ sung (039-043) sang SV kèm giải thích lý do AI bỏ sót, hoàn thiện thiết kế/sơ đồ/mã giả G9.5, AI Critique 200-300 từ, README tự chấm 100/100, xuất PDF và gói ZIP nộp bài.",
+    "outputReferences": [
+      "case-review.md",
+      "../test-cases/HW06-test-cases.xlsx",
+      "../generator/design.md",
+      "../generator/diagram.png",
+      "ai-critique.md",
+      "hw06.md",
+      "../README.md"
+    ],
+    "promptRedactedForPublic": true
+  },
+  {
+    "tool": "OpenAI Codex",
+    "time": "2026-12-02T18:50:50+07:00",
+    "prompt": "bổ sung 1,3,4. 2 giữ nguyên",
+    "output": "Đồng bộ PDF, ZIP và repo. Giữ định nghĩa 129 ca Newman. Bổ sung 5 kiểm tra phòng vệ trên baseline đã sửa.",
+    "outputReferences": [
+      "../security-controls.md",
+      "../evidence/baseline-controls.tap",
+      "../hw06.md",
+      "../../README.md"
     ]
   }
 ]

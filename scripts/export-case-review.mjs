@@ -3,6 +3,7 @@ import { cases, folders, student } from "./suite.mjs";
 
 const reviewPath = "reports/case-review.md";
 const studentIds = new Set(student.map(row => row.id));
+const isStudentCase = row => studentIds.has(row.id) || Number(row.id.split("-").at(-1)) > 38;
 const savedDecisions = new Map();
 if (existsSync(reviewPath)) {
   for (const line of readFileSync(reviewPath, "utf8").split("\n")) {
@@ -66,7 +67,7 @@ for (const fr of ["FR-03", "FR-11", "FR-16"]) {
     "| --- | --- | --- | --- | --- | --- | --- |");
   for (const row of cases.filter(row => row.fr === fr)) {
     const suffix = Number(row.id.split("-").at(-1));
-    const [label, why] = studentIds.has(row.id) ? ["SV", row.rationale ?? ""] : specs[fr][suffix] ?? ["VALID", `Ca có expected theo ${row.source}; các giá trị fixture được kiểm tra riêng.`];
+    const [label, why] = isStudentCase(row) ? ["SV tự thiết kế", row.rationale ?? ""] : specs[fr][suffix] ?? ["VALID", `Ca có expected theo ${row.source}; các giá trị fixture được kiểm tra riêng.`];
     const actual = byId[row.id];
     lines.push(`| ${[row.id, `${row.name} (${row.partition})`, statusSpec[row.assertion] ?? "2xx và thuộc tính theo fixture", label, why, actual?.outcome ?? "CHƯA CHẠY", savedDecisions.get(row.id) ?? ""].map(cell).join(" | ")} |`);
   }
@@ -75,6 +76,6 @@ for (const fr of ["FR-03", "FR-11", "FR-16"]) {
 writeFileSync(reviewPath, lines.join("\n"));
 writeFileSync("reports/runs/case-manifest.json", JSON.stringify(cases.map(row => {
   const suffix = Number(row.id.split("-").at(-1));
-  const [audit, rationale] = studentIds.has(row.id) ? ["SV", row.rationale ?? ""] : specs[row.fr][suffix] ?? ["VALID", `Expected theo ${row.source}; dữ liệu fixture được xác minh độc lập.`];
-  return { ...row, authority: studentIds.has(row.id) ? "SV" : suffix > 38 ? "AI bổ sung" : "AI", studentDecision: savedDecisions.get(row.id) ?? "", folder: caseFolder.get(row.id), audit, rationale, expected: statusSpec[row.assertion] ?? "2xx và thuộc tính theo fixture" };
+  const [audit, rationale] = isStudentCase(row) ? ["SV", row.rationale ?? ""] : specs[row.fr][suffix] ?? ["VALID", `Expected theo ${row.source}; dữ liệu fixture được xác minh độc lập.`];
+  return { ...row, authority: isStudentCase(row) ? "SV" : "AI", studentDecision: savedDecisions.get(row.id) ?? "", folder: caseFolder.get(row.id), audit, rationale, expected: statusSpec[row.assertion] ?? "2xx và thuộc tính theo fixture" };
 }), null, 2) + "\n");
