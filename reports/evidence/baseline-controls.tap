@@ -1,0 +1,49 @@
+TAP version 13
+# Database initialized and seeded (Phase 2).
+# Server is running on http://localhost:3000
+# Connected to database
+# Subtest: CTRL-FR03-01 successful reset clears the OTP and expiration state
+ok 1 - CTRL-FR03-01 successful reset clears the OTP and expiration state
+  ---
+  duration_ms: 93.124
+  type: 'test'
+  ...
+# Loopback fixture: http://127.0.0.1:54886.
+# HTTP 200 for reset and new login. The stored OTP and expiration were cleared.
+# Subtest: CTRL-FR03-02 an expired code for the same fixture account leaves its password intact
+ok 2 - CTRL-FR03-02 an expired code for the same fixture account leaves its password intact
+  ---
+  duration_ms: 7.676625
+  type: 'test'
+  ...
+# HTTP 400 for expired code. HTTP 200 when signing in with the previous fixture password.
+# Subtest: CTRL-FR11-01 authenticated owner can view their own fixture order
+ok 3 - CTRL-FR11-01 authenticated owner can view their own fixture order
+  ---
+  duration_ms: 2.593833
+  type: 'test'
+  ...
+# HTTP 200 with the expected owner fixture fields.
+# Subtest: CTRL-FR11-02 detail requires authentication even for a reserved unused order ID
+ok 4 - CTRL-FR11-02 detail requires authentication even for a reserved unused order ID
+  ---
+  duration_ms: 2.726542
+  type: 'test'
+  ...
+# HTTP 401, with only an error field and no order response.
+# Subtest: CTRL-FR16-01 a regular user with an empty import is denied before body validation
+ok 5 - CTRL-FR16-01 a regular user with an empty import is denied before body validation
+  ---
+  duration_ms: 6.338042
+  type: 'test'
+  ...
+# Regular user: HTTP 403. Admin: HTTP 400 for the same empty body. Product count was unchanged.
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 313.727333

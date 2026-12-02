@@ -67,6 +67,12 @@ jobs:
           fi
           node scripts/seed-hw06.mjs
           npm run test:api
+      - name: Verify supplemental security controls on the patched baseline
+        if: env.HW06_VARIANT == 'ci-baseline'
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test --test-reporter=tap scripts/check-baseline-controls.mjs | tee "$HW06_RUN_DIR/baseline-controls.tap"
       - name: Write result summary
         if: always()
         run: |
